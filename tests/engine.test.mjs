@@ -74,3 +74,13 @@ test('conversion des activités Strava et intervals.icu', () => {
   assert.equal(icuActivityRow('u', { id: 'i1', type: 'Run', start_date_local: '2026-11-20T07:00:00', distance: 10000, moving_time: 3000, icu_training_load: 60 }).t, 'R');
   assert.deepEqual(bestEfforts({ best_efforts: [{ name: '5k', elapsed_time: 1200 }, { name: '10k', elapsed_time: 2500 }] }), { 5: 1200, 10: 2500 });
 });
+
+import { hrFit } from '../lib/data.js';
+test('VO2max par la réserve cardiaque : stable et plausible', () => {
+  // Sorties d'Antonin : ~10 km à 5:44/km pour ~150 bpm, FC max 204
+  const runs = [[10.01, 3445, 152], [10.01, 3488, 150], [5.04, 1765, 148], [10.62, 3918, 148]].map(([km, mt, hr], i) => ({ d: iso(add(dt(today), -(i * 7 + 3))), t: 'R', km, mt, dp: 50, hr, hrx: 170 }));
+  const f = hrFit(runs, { hrmaxZ: 204, today });
+  assert.ok(f.vo2 > 52 && f.vo2 < 60, String(f.vo2));
+  assert.equal(f.restAssumed, true);
+  assert.equal(hrFit(runs.slice(0, 2), { hrmaxZ: 204, today }), null);
+});

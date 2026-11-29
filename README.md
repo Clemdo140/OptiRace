@@ -28,7 +28,7 @@ Ouvre http://localhost:3000 : données fictives, rien n'est enregistré.
 
 ### 1. Supabase (base de données + comptes)
 1. Crée un projet sur https://supabase.com.
-2. **SQL Editor** → colle le contenu de `supabase/migrations/0001_init.sql` → *Run*.
+2. **SQL Editor** → colle le contenu de `supabase/migrations/0001_init.sql` → *Run*, puis fais de même avec `0002_hr.sql`.
 3. **Authentication → URL Configuration** : *Site URL* = l'adresse de ton app (ex. `https://optirace.vercel.app`), et ajoute `https://optirace.vercel.app/auth/callback` dans *Redirect URLs* (plus `http://localhost:3000/auth/callback` pour le développement).
 4. **Project Settings → API** : note `Project URL`, `anon public` et `service_role` (secrète).
 
@@ -78,6 +78,7 @@ Ouvre http://localhost:3000 : données fictives, rien n'est enregistré.
 - **Cadenas ouvert** : l'app peut ajuster la séance ; **fermé** : elle ne bouge plus et le reste de la semaine s'organise autour.
 - **Plusieurs courses** : une course plus longue ou plus prioritaire proche devient l'objectif, la plus proche sert de préparation (mini-affûtage avant, récupération après).
 - **VFC basse** (Garmin) : 15 % sous la moyenne des 7 nuits → la séance dure du jour devient facile.
-- **Records** : seuls ceux de moins de 6 mois servent aux prédictions et aux allures.
+- **VO2max, VMA et allures** : estimées par la réserve cardiaque (vitesse + fréquence cardiaque des sorties des 8 dernières semaines), avec la FC au repos Garmin si elle est connectée. Les records ne servent que s'ils sont des efforts à fond.
+- **Records** : seuls ceux de moins de 6 mois servent aux prédictions.
 
 Ce sont des estimations ; elles ne remplacent pas un avis médical ou un test en laboratoire.

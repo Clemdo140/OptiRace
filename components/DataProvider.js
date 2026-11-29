@@ -25,7 +25,7 @@ export default function DataProvider({ userId, children }) {
       sb.from('profiles').select('*').eq('id', userId).maybeSingle(),
       sb.from('competitions').select('*').eq('user_id', userId),
       sb.from('weeks').select('*').eq('user_id', userId).gte('mon', iso(add(new Date(), -150))),
-      sb.from('activities').select('source,source_id,date,t,name,km,dp,mt,et,re,best_efforts').eq('user_id', userId).gte('date', since).limit(5000),
+      sb.from('activities').select('source,source_id,date,t,name,km,dp,mt,et,re,avg_hr,max_hr,best_efforts').eq('user_id', userId).gte('date', since).limit(5000),
       sb.from('wellness').select('*').eq('user_id', userId).gte('date', iso(add(new Date(), -90))),
       sb.from('athlete').select('*').eq('user_id', userId).maybeSingle(),
       sb.from('connection_status').select('*').eq('user_id', userId),
