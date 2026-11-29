@@ -1,4 +1,4 @@
-# Jauge de course
+# OptiRace
 
 Web app d'entraînement : tu ajoutes tes compétitions, elle calcule une **jauge de réussite** à partir de tes vrais entraînements, la compare à la tienne et génère un **plan adaptatif** (cadenas, régénération selon ce que tu as vraiment fait), placé dans tes créneaux libres de **Google Agenda**.
 
@@ -29,7 +29,7 @@ Ouvre http://localhost:3000 : données fictives, rien n'est enregistré.
 ### 1. Supabase (base de données + comptes)
 1. Crée un projet sur https://supabase.com.
 2. **SQL Editor** → colle le contenu de `supabase/migrations/0001_init.sql` → *Run*.
-3. **Authentication → URL Configuration** : *Site URL* = l'adresse de ton app (ex. `https://jauge-de-course.vercel.app`), et ajoute `https://jauge-de-course.vercel.app/auth/callback` dans *Redirect URLs* (plus `http://localhost:3000/auth/callback` pour le développement).
+3. **Authentication → URL Configuration** : *Site URL* = l'adresse de ton app (ex. `https://optirace.vercel.app`), et ajoute `https://optirace.vercel.app/auth/callback` dans *Redirect URLs* (plus `http://localhost:3000/auth/callback` pour le développement).
 4. **Project Settings → API** : note `Project URL`, `anon public` et `service_role` (secrète).
 
 ### 2. Vercel (hébergement)
@@ -41,13 +41,13 @@ Ouvre http://localhost:3000 : données fictives, rien n'est enregistré.
 
 ### 3. Strava (optionnel)
 1. https://www.strava.com/settings/api → crée une application.
-   - *Authorization Callback Domain* : le domaine de l'app, sans `https://` (ex. `jauge-de-course.vercel.app`).
+   - *Authorization Callback Domain* : le domaine de l'app, sans `https://` (ex. `optirace.vercel.app`).
 2. Copie *Client ID* et *Client Secret* dans `STRAVA_CLIENT_ID` / `STRAVA_CLIENT_SECRET`, choisis un `STRAVA_VERIFY_TOKEN`.
 3. Active le webhook (une seule fois, après le déploiement) :
    ```bash
    curl -X POST https://www.strava.com/api/v3/push_subscriptions \
      -F client_id=TON_CLIENT_ID -F client_secret=TON_CLIENT_SECRET \
-     -F callback_url=https://jauge-de-course.vercel.app/api/strava/webhook \
+     -F callback_url=https://optirace.vercel.app/api/strava/webhook \
      -F verify_token=TON_VERIFY_TOKEN
    ```
 > ⚠️ **Limite Strava** : une nouvelle application Strava n'accepte qu'**un seul athlète**. Tu peux passer à 10 depuis le tableau de bord de l'API (Strava demande un abonnement payant pour ça) ; au-delà, il faut une validation par Strava (formulaire *Developer Program*, sans délai garanti). Les autres utilisateurs peuvent passer par **intervals.icu**, qui n'a pas cette limite.
@@ -55,7 +55,7 @@ Ouvre http://localhost:3000 : données fictives, rien n'est enregistré.
 ### 4. Google Agenda (optionnel)
 1. https://console.cloud.google.com → nouveau projet → **APIs & Services → Library** → active *Google Calendar API*.
 2. **OAuth consent screen** : type *External*, ajoute les scopes `calendar.events` et `calendar.readonly`, et ajoute ton adresse (et celles de tes testeurs) dans *Test users* (jusqu'à 100 en mode test ; au-delà, Google demande une vérification de l'app).
-3. **Credentials → Create credentials → OAuth client ID** (*Web application*), *Authorized redirect URI* : `https://jauge-de-course.vercel.app/api/google/callback`.
+3. **Credentials → Create credentials → OAuth client ID** (*Web application*), *Authorized redirect URI* : `https://optirace.vercel.app/api/google/callback`.
 4. Copie l'ID et le secret dans `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`.
 
 ### 5. Garmin via intervals.icu (chaque utilisateur)

@@ -1,8 +1,8 @@
 {
-  "name": "jauge-de-course",
+  "name": "optirace",
   "version": "1.0.0",
   "private": true,
-  "description": "Jauge de course : plan d'entraînement adaptatif relié à Strava, Garmin (intervals.icu) et Google Agenda.",
+  "description": "OptiRace : plan d'entraînement adaptatif relié à Strava, Garmin (intervals.icu) et Google Agenda.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

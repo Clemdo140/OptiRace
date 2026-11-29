@@ -21,7 +21,7 @@ export default function Sidebar() {
   const pr = d.ath?.pr || {};
   return (
     <aside className="side">
-      <div className="brand"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M4 22a11 11 0 0 1 22 0" fill="none" stroke="#ff5a1f" strokeWidth="4" strokeLinecap="round" /><path d="M15 22l6-8" stroke="#fff" strokeWidth="3" strokeLinecap="round" /></svg><span className="bt">Jauge de course</span></div>
+      <div className="brand"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M4 22a11 11 0 0 1 22 0" fill="none" stroke="#ff5a1f" strokeWidth="4" strokeLinecap="round" /><path d="M15 22l6-8" stroke="#fff" strokeWidth="3" strokeLinecap="round" /></svg><span className="bt">OptiRace</span></div>
       <nav>
         {NAV.map(([href, label, ic]) => (
           <Link key={href} href={href} title={label} aria-current={path === href ? 'page' : undefined}>

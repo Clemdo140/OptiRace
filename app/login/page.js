@@ -11,7 +11,7 @@ export default function Login() {
   return (
     <div className="login">
       <form onSubmit={go}>
-        <h1>Jauge de course</h1>
+        <h1>OptiRace</h1>
         {sent ? <p>Un lien de connexion vient de partir vers <b>{email}</b>. Ouvre-le sur cet appareil.</p> : <>
           <p className="note">Entre ton e-mail : tu reçois un lien pour te connecter, sans mot de passe. Un compte est créé à la première connexion.</p>
           <label>E-mail<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>

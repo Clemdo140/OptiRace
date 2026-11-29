@@ -1,4 +1,4 @@
--- Jauge de course : schéma initial.
+-- OptiRace : schéma initial.
 -- Chaque table porte user_id ; la sécurité par ligne (RLS) garantit que chacun ne voit que ses données.
 -- Les jetons des connexions (Strava, Google, intervals.icu) ne sont lisibles que par le serveur (clé service).
 
